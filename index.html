@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Sitio Web</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- MENU -->
+<header>
+    <nav class="navbar">
+        <div class="logo">MiWeb</div>
+
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="menu-icon">☰</label>
+
+        <ul class="menu">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#galeria">Galería</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- BANNER / CARRUSEL -->
+<section id="inicio" class="banner">
+
+    <div class="slider">
+        <img src="https://picsum.photos/1200/400?1" class="slide active">
+        <img src="https://picsum.photos/1200/400?2" class="slide">
+        <img src="https://picsum.photos/1200/400?3" class="slide">
+    </div>
+
+    <div class="contenido-banner">
+        <h1>Bienvenido a mi sitio web</h1>
+    </div>
+
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios" class="section">
+    <h2>Servicios</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Diseño Web</h3>
+            <p>Diseños modernos y atractivos</p>
+        </div>
+
+        <div class="card">
+            <h3>Desarrollo</h3>
+            <p>Creación de páginas funcionales</p>
+        </div>
+
+        <div class="card">
+            <h3>Soporte</h3>
+            <p>Asistencia técnica continua</p>
+        </div>
+    </div>
+</section>
+
+<!-- GALERIA -->
+<section id="galeria" class="section">
+    <h2>Galería</h2>
+    <div class="galeria">
+        <img src="https://picsum.photos/300/200?1">
+        <img src="https://picsum.photos/300/200?2">
+        <img src="https://picsum.photos/300/200?3">
+    </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="section">
+    <h2>Contacto</h2>
+
+    <form id="formulario">
+        <input type="text" id="nombre" placeholder="Nombre" required>
+        <input type="email" id="correo" placeholder="Correo" required>
+        <input type="text" id="direccion" placeholder="Dirección" required>
+        <textarea id="mensaje" placeholder="Mensaje"></textarea>
+        <button type="submit">Enviar</button>
+    </form>
+
+    <div id="resultado"></div>
+</section>
+<section class="section" id="datos">
+    <h2>Datos enviados</h2>
+    <div id="resultado"></div>
+</section>
+<script>
+// FORMULARIO
+document.getElementById("formulario").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let nombre = document.getElementById("nombre").value;
+    let correo = document.getElementById("correo").value;
+    let direccion = document.getElementById("direccion").value;
+    let mensaje = document.getElementById("mensaje").value;
+
+    document.getElementById("resultado").innerHTML = `
+        <h3>Datos ingresados:</h3>
+        <p><b>Nombre:</b> ${nombre}</p>
+        <p><b>Correo:</b> ${correo}</p>
+        <p><b>Dirección:</b> ${direccion}</p>
+        <p><b>Mensaje:</b> ${mensaje}</p>
+    `;
+});
+
+// CARRUSEL
+let slides = document.querySelectorAll(".slide");
+let index = 0;
+
+function cambiarSlide() {
+    slides[index].classList.remove("active");
+    index = (index + 1) % slides.length;
+    slides[index].classList.add("active");
+}
+
+setInterval(cambiarSlide, 3000);
+</script>
+
+</body>
+</html>
